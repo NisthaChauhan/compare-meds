@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets: never commit API keys
+.env
+.streamlit/secrets.toml
+
+# macOS
+.DS_Store
+
+# Streamlit helper links
+.agents/
+.claude/

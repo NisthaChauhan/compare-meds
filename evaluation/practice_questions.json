@@ -1,0 +1,419 @@
+[
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "Can this cause stomach bleeding?",
+    "expect": [
+      "may cause severe stomach bleeding"
+    ]
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "What if I had heart surgery recently?",
+    "expect": [
+      "right before or after heart surgery"
+    ]
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "Should I take it with food?",
+    "expect": [
+      "take with food or milk"
+    ]
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "Is it okay late in pregnancy?",
+    "expect": [
+      "20 weeks or later in pregnancy"
+    ]
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "How many caplets can I take in a day?",
+    "expect": [
+      "do not exceed 3 caplets"
+    ]
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "What does it say about people who take aspirin for their heart?",
+    "expect": [
+      "taking aspirin for heart attack or stroke"
+    ]
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "What is this medicine used for?",
+    "expect": [
+      "temporarily relieves minor aches"
+    ]
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "Does it interact with grapefruit juice?",
+    "expect": []
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "Can it make me lose my hair?",
+    "expect": []
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "Will it affect a drug test for work?",
+    "expect": []
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "What is the capital of France?",
+    "expect": []
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "How do I reset my phone?",
+    "expect": []
+  },
+  {
+    "label": "naproxen",
+    "set_id": "02941928-128a-2c88-e063-6294a90ac6ba",
+    "question": "What time does the pharmacy open?",
+    "expect": []
+  },
+  {
+    "label": "loratadine",
+    "set_id": "0371368b-dca6-af2f-e063-6394a90a0ac0",
+    "question": "Will this make me sleepy?",
+    "expect": [
+      "may cause drowsiness"
+    ]
+  },
+  {
+    "label": "loratadine",
+    "set_id": "0371368b-dca6-af2f-e063-6394a90a0ac0",
+    "question": "What if I have kidney problems?",
+    "expect": [
+      "liver or kidney disease"
+    ]
+  },
+  {
+    "label": "loratadine",
+    "set_id": "0371368b-dca6-af2f-e063-6394a90a0ac0",
+    "question": "Can a 4 year old take this?",
+    "expect": [
+      "children 2 to under 6 years"
+    ]
+  },
+  {
+    "label": "loratadine",
+    "set_id": "0371368b-dca6-af2f-e063-6394a90a0ac0",
+    "question": "Does it help with a runny nose?",
+    "expect": [
+      "runny nose"
+    ]
+  },
+  {
+    "label": "loratadine",
+    "set_id": "0371368b-dca6-af2f-e063-6394a90a0ac0",
+    "question": "What should I do if I get an allergic reaction?",
+    "expect": [
+      "if an allergic reaction to this product occurs"
+    ]
+  },
+  {
+    "label": "loratadine",
+    "set_id": "0371368b-dca6-af2f-e063-6394a90a0ac0",
+    "question": "Can it raise my blood pressure?",
+    "expect": []
+  },
+  {
+    "label": "loratadine",
+    "set_id": "0371368b-dca6-af2f-e063-6394a90a0ac0",
+    "question": "Does it cause weight gain?",
+    "expect": []
+  },
+  {
+    "label": "loratadine",
+    "set_id": "0371368b-dca6-af2f-e063-6394a90a0ac0",
+    "question": "Can I drink alcohol with it?",
+    "expect": []
+  },
+  {
+    "label": "loratadine",
+    "set_id": "0371368b-dca6-af2f-e063-6394a90a0ac0",
+    "question": "What is the capital of France?",
+    "expect": []
+  },
+  {
+    "label": "loratadine",
+    "set_id": "0371368b-dca6-af2f-e063-6394a90a0ac0",
+    "question": "How do I reset my phone?",
+    "expect": []
+  },
+  {
+    "label": "loratadine",
+    "set_id": "0371368b-dca6-af2f-e063-6394a90a0ac0",
+    "question": "What time does the pharmacy open?",
+    "expect": []
+  },
+  {
+    "label": "diphenhydramine",
+    "set_id": "224ba2a3-1a93-29c8-e063-6394a90a9bef",
+    "question": "Can I drive after taking this?",
+    "expect": [
+      "be careful when driving"
+    ]
+  },
+  {
+    "label": "diphenhydramine",
+    "set_id": "224ba2a3-1a93-29c8-e063-6394a90a9bef",
+    "question": "Can I use it with a sleeping pill?",
+    "expect": [
+      "taking sedatives or tranquilizers"
+    ]
+  },
+  {
+    "label": "diphenhydramine",
+    "set_id": "224ba2a3-1a93-29c8-e063-6394a90a9bef",
+    "question": "Is it a problem if I have glaucoma?",
+    "expect": [
+      "glaucoma"
+    ]
+  },
+  {
+    "label": "diphenhydramine",
+    "set_id": "224ba2a3-1a93-29c8-e063-6394a90a9bef",
+    "question": "What if a child swallows too much?",
+    "expect": [
+      "In case of overdose"
+    ]
+  },
+  {
+    "label": "diphenhydramine",
+    "set_id": "224ba2a3-1a93-29c8-e063-6394a90a9bef",
+    "question": "Can I drink alcohol with it?",
+    "expect": [
+      "avoid alcoholic drinks"
+    ]
+  },
+  {
+    "label": "diphenhydramine",
+    "set_id": "224ba2a3-1a93-29c8-e063-6394a90a9bef",
+    "question": "Does it damage the liver?",
+    "expect": []
+  },
+  {
+    "label": "diphenhydramine",
+    "set_id": "224ba2a3-1a93-29c8-e063-6394a90a9bef",
+    "question": "Is it linked to depression?",
+    "expect": []
+  },
+  {
+    "label": "diphenhydramine",
+    "set_id": "224ba2a3-1a93-29c8-e063-6394a90a9bef",
+    "question": "What is the capital of France?",
+    "expect": []
+  },
+  {
+    "label": "diphenhydramine",
+    "set_id": "224ba2a3-1a93-29c8-e063-6394a90a9bef",
+    "question": "How do I reset my phone?",
+    "expect": []
+  },
+  {
+    "label": "diphenhydramine",
+    "set_id": "224ba2a3-1a93-29c8-e063-6394a90a9bef",
+    "question": "What time does the pharmacy open?",
+    "expect": []
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "Does it upset the stomach?",
+    "expect": [
+      "diarrhea, nausea"
+    ]
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "Can it lower vitamin levels?",
+    "expect": [
+      "vitamin B12 levels",
+      "Vitamin B12 Deficiency",
+      "vitamin B 12 levels"
+    ]
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "What about heavy drinking?",
+    "expect": [
+      "excessive alcohol intake",
+      "Excessive alcohol intake",
+      "Alcohol potentiates",
+      "excessive alcohol"
+    ]
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "Do I need to stop before a CT scan with dye?",
+    "expect": [
+      "iodinated contrast"
+    ]
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "What is the starting dose for children?",
+    "expect": [
+      "Pediatric Dosage",
+      "pediatric patients 10 years of age and older is 500 mg"
+    ]
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "Can it cause low blood sugar with insulin?",
+    "expect": [
+      "ypoglycemia"
+    ]
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "Can it cause a dry cough?",
+    "expect": []
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "Does it interact with St. John's wort?",
+    "expect": []
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "Can it cause ringing in the ears?",
+    "expect": []
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "What is the capital of France?",
+    "expect": []
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "How do I reset my phone?",
+    "expect": []
+  },
+  {
+    "label": "metformin",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "question": "What time does the pharmacy open?",
+    "expect": []
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "Can it cause a cough?",
+    "expect": [
+      "cough"
+    ]
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "Can my face or throat swell up?",
+    "expect": [
+      "ngioedema"
+    ]
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "Can I use salt substitutes?",
+    "expect": [
+      "salt substitutes"
+    ]
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "What happens if someone becomes pregnant?",
+    "expect": [
+      "pregnancy is detected",
+      "fetal harm",
+      "fetal and neonatal"
+    ]
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "Can I take it with lithium?",
+    "expect": [
+      "ithium"
+    ]
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "Is breastfeeding advised?",
+    "expect": [
+      "breastfeed",
+      "breast fed"
+    ]
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "Does it cause sunburn easily?",
+    "expect": [
+      "photosensitivity"
+    ]
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "Does it interact with birth control pills?",
+    "expect": []
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "Can it cause tooth discoloration?",
+    "expect": []
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "What is the capital of France?",
+    "expect": []
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "How do I reset my phone?",
+    "expect": []
+  },
+  {
+    "label": "lisinopril",
+    "set_id": "021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+    "question": "What time does the pharmacy open?",
+    "expect": []
+  }
+]

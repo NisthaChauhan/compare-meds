@@ -1,3 +1,9 @@
+# On Linux (Streamlit Cloud), use the CPU-only PyTorch build, which is far smaller.
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.5.5
 pytest==9.2.0
 requests==2.34.2
+sentence-transformers==6.3.0
 streamlit==1.69.0
+torch==2.16.0+cpu; sys_platform == "linux"
+torch==2.16.0; sys_platform != "linux"

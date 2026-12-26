@@ -38,13 +38,14 @@ Compare, in this order:
 - `sections.py`: pure functions that pick out fields.
 - `search.py`: splits labels into passages and finds the closest ones to a question. No Streamlit imports.
 - `app.py`: UI only.
-- `evaluation/`: practice questions and the script used to choose `MIN_SCORE`. Never tune on the final evaluation questions.
+- `evaluation/`: practice questions and the script used to choose `MIN_SCORE`. `questions.json` holds the 15 final questions, locked on 2026-12-26: never change them or tune on them.
 - `tests/`: must pass without network access, so use `tests/fake_model.py`. `tests/fixtures/` holds real, unedited labels.
 
 ## Commands
 - Run: `streamlit run app.py`
 - Test: `pytest`
 - Compare minimum scores: `python -m evaluation.check_min_score` (needs internet)
+- Score the final questions: `python -m evaluation.evaluate`
 
 ## Workflow
 Build in stages and stop after each. The user runs and commits.

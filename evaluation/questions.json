@@ -1,0 +1,109 @@
+[
+  {
+    "label": "ibuprofen",
+    "question": "What are the signs of an allergic reaction?",
+    "expected_any_of": [
+      "Symptoms may include: hives facial swelling asthma (wheezing) shock skin reddening rash blisters"
+    ]
+  },
+  {
+    "label": "ibuprofen",
+    "question": "Does the risk go up for older people?",
+    "expected_any_of": [
+      "The chance is higher if you are age 60 or older"
+    ]
+  },
+  {
+    "label": "ibuprofen",
+    "question": "Can I give this to my 8 year old?",
+    "expected_any_of": [
+      "children under 12 years: ask a doctor"
+    ]
+  },
+  {
+    "label": "ibuprofen",
+    "question": "How long can a fever go on before I call a doctor?",
+    "expected_any_of": [
+      "fever gets worse or lasts more than 3 days"
+    ]
+  },
+  {
+    "label": "acetaminophen",
+    "question": "Can it harm my liver if I drink every day?",
+    "expected_any_of": [
+      "Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product"
+    ]
+  },
+  {
+    "label": "acetaminophen",
+    "question": "Is there a problem with taking it alongside a blood thinner?",
+    "expected_any_of": [
+      "Ask a doctor or pharmacist before use if you are taking the blood thinning drug warfarin"
+    ]
+  },
+  {
+    "label": "acetaminophen",
+    "question": "What if someone swallows too many but feels fine?",
+    "expected_any_of": [
+      "Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms."
+    ]
+  },
+  {
+    "label": "warfarin",
+    "question": "Do I need to watch how much salad or spinach I eat?",
+    "expected_any_of": [
+      "Patients taking warfarin sodium should avoid drastic changes in dietary habits, such as eating large amounts of green leafy vegetables."
+    ]
+  },
+  {
+    "label": "warfarin",
+    "question": "What should a patient do about a forgotten dose?",
+    "expected_any_of": [
+      "If a patient misses a dose of warfarin sodium tablets at the intended time of day, the patient should take the dose as soon as possible on the same day."
+    ]
+  },
+  {
+    "label": "warfarin",
+    "question": "How often is blood testing needed at the start?",
+    "expected_any_of": [
+      "Determine the INR daily after the administration of the initial dose until INR results stabilize in the therapeutic range."
+    ]
+  },
+  {
+    "label": "warfarin",
+    "question": "Does it pass into breast milk?",
+    "expected_any_of": [
+      "Warfarin was not present in human milk from mothers treated with warfarin from a limited published study.",
+      "Based on published data in 15 nursing mothers, warfarin was not detected in human milk."
+    ]
+  },
+  {
+    "label": "ibuprofen_rx",
+    "question": "Can it affect eyesight?",
+    "expected_any_of": [
+      "Blurred and/or diminished vision, scotomata, and/or changes in color vision have been reported."
+    ]
+  },
+  {
+    "label": "ibuprofen_rx",
+    "question": "Could it raise someone's blood pressure?",
+    "expected_any_of": [
+      "NSAIDs including ibuprofen tablets can lead to onset of new hypertension or worsening of preexisting hypertension"
+    ]
+  },
+  {
+    "label": "ibuprofen_rx",
+    "question": "What should a patient do if they notice a rash?",
+    "expected_any_of": [
+      "Patients should be advised to stop the drug immediately if they develop any type of rash and contact their physicians as soon as possible.",
+      "Advise patients to stop taking ibuprofen tablets immediately if they develop any type of rash or fever and to contact their healthcare provider as soon as possible [see WARNINGS ]."
+    ]
+  },
+  {
+    "label": "ibuprofen_rx",
+    "question": "Is it suitable for someone with severe kidney disease?",
+    "expected_any_of": [
+      "treatment with ibuprofen tablets is not recommended in these patients with advanced renal disease."
+    ]
+  }
+]

@@ -5,9 +5,11 @@ from pathlib import Path
 
 import pytest
 import streamlit as st
+from fake_model import FakeModel
 from streamlit.testing.v1 import AppTest
 
 import fda_client
+import search
 from fda_client import FDAError, SearchResult
 
 ROOT = Path(__file__).parent.parent
@@ -50,7 +52,9 @@ def app(monkeypatch):
         return SearchResult([], 0)
 
     monkeypatch.setattr(fda_client, "search_labels", fake_search)
+    monkeypatch.setattr(search, "MiniLM", FakeModel)
     st.cache_data.clear()
+    st.cache_resource.clear()
     return AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
 
 
@@ -65,6 +69,10 @@ def choose(app, first=None, second=None):
     return app.run()
 
 
+def ask(app, question):
+    return app.text_input(key="question").set_value(question).run()
+
+
 def infos(app):
     return [info.value for info in app.info]
 
@@ -76,7 +84,7 @@ def shown_text(app):
 def test_start_page(app):
     assert not app.exception
     assert app.warning[0].value == "Demo project, not medical advice."
-    assert len(app.text_input) == 2
+    assert len(app.text_input) == 3
     assert not app.header
 
 
@@ -177,7 +185,79 @@ def test_disclaimer_is_always_shown(app, first, second):
     assert [warning.value for warning in app.warning] == [DISCLAIMER]
 
 
+def test_question_shows_exact_text_with_every_field_name(app):
+    choose(app, "tylenol")
+    before = shown_text(app)
+    ask(app, "ask a doctor before use if you have liver disease")
+    assert not app.exception
+    assert [header.value for header in app.header] == ["Closest label text", *HEADINGS]
+    # The first text is the product name; the next is the best match.
+    assert shown_text(app)[1] == LABELS["tylenol"]["ask_doctor"][0].strip()
+    assert "**Warnings, Ask doctor**" in [m.value for m in app.markdown]
+    # The comparison below is unchanged.
+    assert shown_text(app)[-len(before) :] == before
+
+
+def test_both_labels_are_searched(app):
+    choose(app, "advil", "tylenol")
+    ask(app, "zebra tractor")
+    message = "No close match found. Check the full label."
+    assert infos(app).count(message) == 2
+    assert [header.value for header in app.header][1:] == HEADINGS
+
+
+def test_question_without_a_product_asks_for_one(app):
+    ask(app, "stomach bleeding")
+    assert infos(app) == ["Choose a product to search its label."]
+
+
+def test_model_is_not_loaded_without_a_question(app, monkeypatch):
+    def fail():
+        raise AssertionError("The model should not load.")
+
+    monkeypatch.setattr(search, "MiniLM", fail)
+    choose(app, "advil", "tylenol")
+    assert not app.exception
+    assert not app.error
+
+
+def test_comparison_survives_a_model_failure(app, monkeypatch):
+    def fail():
+        raise OSError("no download")
+
+    monkeypatch.setattr(search, "MiniLM", fail)
+    choose(app, "advil")
+    ask(app, "stomach bleeding")
+    assert not app.exception
+    assert "could not start" in app.error[0].value
+    assert [header.value for header in app.header] == HEADINGS
+
+
+def test_model_and_labels_are_prepared_only_once(app, monkeypatch):
+    loaded, indexed = [], []
+
+    def count_model():
+        loaded.append(1)
+        return FakeModel()
+
+    real_build = search.build_index
+
+    def count_index(record, model):
+        indexed.append(record["set_id"])
+        return real_build(record, model)
+
+    monkeypatch.setattr(search, "MiniLM", count_model)
+    monkeypatch.setattr(search, "build_index", count_index)
+    choose(app, "advil", "tylenol")
+    ask(app, "stomach bleeding")
+    ask(app, "liver disease")
+    assert len(loaded) == 1
+    assert len(indexed) == 2
+
+
 def test_our_own_wording_makes_no_safety_claims():
-    source = (ROOT / "app.py").read_text() + (ROOT / "sections.py").read_text()
+    source = "".join(
+        (ROOT / name).read_text() for name in ("app.py", "sections.py", "search.py")
+    )
     for phrase in ("safer", "better", "no risk", "safe to", "taken together"):
         assert phrase not in source.lower()

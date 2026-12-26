@@ -39,7 +39,7 @@ Compare, in this order:
 - `search.py`: splits labels into passages and finds the closest ones to a question. No Streamlit imports.
 - `app.py`: UI only.
 - `evaluation/`: practice questions and the script used to choose `MIN_SCORE`. Never tune on the final evaluation questions.
-- `tests/`: must pass without network access, so use the fake model in `tests/test_search.py`. `tests/fixtures/` holds real, unedited labels.
+- `tests/`: must pass without network access, so use `tests/fake_model.py`. `tests/fixtures/` holds real, unedited labels.
 
 ## Commands
 - Run: `streamlit run app.py`

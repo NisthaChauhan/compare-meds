@@ -1,37 +1,16 @@
 """Tests for search, using a fake model so that no download or network is needed."""
 
 import json
-import re
 from pathlib import Path
 
-import numpy as np
 import pytest
+from fake_model import FakeModel
 
 from search import MAX_PIECES, Passage, build_index, find_matches, split_label
 from sections import get_sections
 
 FIXTURES = Path(__file__).parent / "fixtures"
 LABELS = ["ibuprofen", "acetaminophen", "warfarin", "ibuprofen_rx"]
-
-
-class FakeModel:
-    """Counts words and punctuation as pieces. Shared words make texts similar."""
-
-    SIZE = 4096
-
-    def __init__(self):
-        self.slots = {}
-
-    def count_pieces(self, texts):
-        return [len(re.findall(r"\w+|[^\w\s]", text)) for text in texts]
-
-    def encode(self, texts):
-        vectors = np.zeros((len(texts), self.SIZE))
-        for row, text in enumerate(texts):
-            for word in re.findall(r"\w+", text.lower()):
-                vectors[row, self.slots.setdefault(word, len(self.slots))] += 1
-        lengths = np.linalg.norm(vectors, axis=1, keepdims=True)
-        return vectors / np.where(lengths == 0, 1, lengths)
 
 
 @pytest.fixture

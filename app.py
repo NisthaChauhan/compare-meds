@@ -3,12 +3,18 @@
 import streamlit as st
 
 from fda_client import OTC, PRESCRIPTION, FDAError, search_labels
+from search import MiniLM, build_index, find_matches
 from sections import NOT_FOUND, get_product, get_sections
 
 DISCLAIMER = "Demo project, not medical advice."
 MISSING_NOTE = (
     f'"{NOT_FOUND}" means this label has no text in that field. It does not tell you '
     "anything about risk, and the topic may be covered in another section."
+)
+QUESTION_NOTE = (
+    "Finds the closest label text and shows it word for word. It does not answer the "
+    "question, and it can miss relevant text or show unrelated text. "
+    "Do not enter patient information."
 )
 DAILYMED_URL = "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid="
 PRODUCT_TYPES = {"All": None, "Over-the-counter": OTC, "Prescription": PRESCRIPTION}
@@ -26,6 +32,17 @@ PRODUCT_LABELS = {
 @st.cache_data(ttl=3600, max_entries=100, show_spinner="Searching openFDA...")
 def cached_search(name, product_type):
     return search_labels(name, product_type)
+
+
+@st.cache_resource(show_spinner="Loading the search model...")
+def load_model():
+    return MiniLM()
+
+
+# Only the label is part of the cache key. Questions are never cached.
+@st.cache_resource(ttl=3600, max_entries=50, show_spinner="Reading the label...")
+def cached_index(record, _model):
+    return build_index(record, _model)
 
 
 def format_date(value):
@@ -136,6 +153,53 @@ def show_section(record, section):
             st.text(item)
 
 
+def show_matches(record, question, model):
+    st.text(short_name(record))
+    matches = find_matches(question, cached_index(record, model), model)
+    if not matches:
+        st.info("No close match found. Check the full label.")
+    for match in matches:
+        passage = match.passage
+        with st.container(border=True):
+            names = ", ".join(field_heading(name) for name in passage.fields)
+            st.markdown(f"**{names}**")
+            if passage.lead_in:
+                st.text(passage.lead_in)
+                st.caption("Part of a long passage. Its opening words are shown above.")
+            st.text(passage.text)
+
+
+def show_question_box(records):
+    question = st.text_input(
+        "Ask the label (optional)",
+        placeholder="For example: Can I take this with food?",
+        max_chars=300,
+        key="question",
+    ).strip()
+    st.caption(QUESTION_NOTE)
+    if not question:
+        return
+    if not any(records):
+        st.info("Choose a product to search its label.")
+        return
+
+    # The comparison must keep working whatever goes wrong with the model.
+    try:
+        model = load_model()
+    except Exception:
+        st.error("The label search could not start. The comparison still works.")
+        return
+
+    st.header("Closest label text", divider="gray")
+    for record, column in zip(records, st.columns(2, gap="large")):
+        with column:
+            if record:
+                try:
+                    show_matches(record, question, model)
+                except ValueError as error:
+                    st.error(str(error))
+
+
 st.set_page_config(page_title="compare-meds", layout="wide")
 
 st.title("compare-meds")
@@ -146,6 +210,8 @@ records = []
 for number, column in enumerate(st.columns(2, gap="large"), start=1):
     with column:
         records.append(choose_label(number))
+
+show_question_box(records)
 
 if any(records):
     if is_same_label(*records):

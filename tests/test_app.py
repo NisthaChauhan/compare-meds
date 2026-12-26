@@ -8,7 +8,7 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 import fda_client
-from fda_client import SearchResult
+from fda_client import FDAError, SearchResult
 
 ROOT = Path(__file__).parent.parent
 HEADINGS = [
@@ -28,12 +28,23 @@ def load(name):
     return json.loads(path.read_text(encoding="utf-8"))["results"][0]
 
 
-LABELS = {"advil": load("ibuprofen"), "warfarin": load("warfarin")}
+DISCLAIMER = "Demo project, not medical advice."
+NOT_FOUND = "Not found in this label"
+
+LABELS = {
+    "advil": load("ibuprofen"),
+    "tylenol": load("acetaminophen"),
+    "warfarin": load("warfarin"),
+    # Made-up record: almost every field is missing.
+    "sparse": {"set_id": "sparse-id", "openfda": {"generic_name": ["SPARSE"]}},
+}
 
 
 @pytest.fixture
 def app(monkeypatch):
     def fake_search(name, product_type=None, limit=25):
+        if name == "offline":
+            raise FDAError("Could not reach openFDA.")
         if name in LABELS:
             return SearchResult([LABELS[name]], 40)
         return SearchResult([], 0)
@@ -41,6 +52,21 @@ def app(monkeypatch):
     monkeypatch.setattr(fda_client, "search_labels", fake_search)
     st.cache_data.clear()
     return AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+
+
+def choose(app, first=None, second=None):
+    """Search for and pick a product on one or both sides."""
+    for box, name in zip(app.text_input, (first, second)):
+        if name:
+            box.set_value(name)
+    app.run()
+    for picker in app.selectbox:
+        picker.select_index(0)
+    return app.run()
+
+
+def infos(app):
+    return [info.value for info in app.info]
 
 
 def shown_text(app):
@@ -88,6 +114,70 @@ def test_new_search_clears_the_old_choice(app):
     assert app.selectbox[0].value is None
 
 
-def test_no_match(app):
+def test_misspelled_name_gets_a_hint_without_a_guess(app):
     app.text_input[0].set_value("ibuprofin").run()
-    assert app.info[0].value == "No match found."
+    assert infos(app) == [
+        "No match found. Check the spelling or try the generic name."
+    ]
+
+
+def test_no_match_with_a_filter_suggests_all_types(app):
+    app.radio[0].set_value("Prescription")
+    app.text_input[0].set_value("ibuprofin").run()
+    assert infos(app)[0].endswith("You can also set Product type to All.")
+
+
+def test_same_label_twice_shows_a_notice_and_the_comparison(app):
+    choose(app, "tylenol", "tylenol")
+    assert "Both sides show the same label." in infos(app)
+    assert [header.value for header in app.header] == HEADINGS
+    assert shown_text(app).count(LABELS["tylenol"]["warnings"][0]) == 2
+
+
+def test_different_labels_get_no_same_label_notice(app):
+    choose(app, "advil", "tylenol")
+    assert "Both sides show the same label." not in infos(app)
+
+
+def test_missing_sections_say_not_found_and_explain_it(app):
+    choose(app, "sparse")
+    assert not app.exception
+    assert infos(app) == [NOT_FOUND] * 7
+    assert any("does not tell you anything about risk" in c.value for c in app.caption)
+    assert f"Brand name: {NOT_FOUND}" in shown_text(app)
+
+
+def test_generic_name_heads_sections_when_brand_is_missing(app):
+    choose(app, "sparse")
+    assert shown_text(app).count("SPARSE") == 7
+
+
+def test_one_side_failing_leaves_the_other_usable(app):
+    choose(app, "offline", "warfarin")
+    assert not app.exception
+    assert app.error[0].value == "Could not reach openFDA."
+    assert LABELS["warfarin"]["boxed_warning"][0] in shown_text(app)
+
+
+@pytest.mark.parametrize(
+    "first, second",
+    [
+        (None, None),
+        ("ibuprofin", None),
+        ("offline", None),
+        ("advil", None),
+        ("advil", "warfarin"),
+        ("tylenol", "tylenol"),
+        ("sparse", "sparse"),
+    ],
+)
+def test_disclaimer_is_always_shown(app, first, second):
+    choose(app, first, second)
+    assert not app.exception
+    assert [warning.value for warning in app.warning] == [DISCLAIMER]
+
+
+def test_our_own_wording_makes_no_safety_claims():
+    source = (ROOT / "app.py").read_text() + (ROOT / "sections.py").read_text()
+    for phrase in ("safer", "better", "no risk", "safe to", "taken together"):
+        assert phrase not in source.lower()

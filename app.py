@@ -6,6 +6,10 @@ from fda_client import OTC, PRESCRIPTION, FDAError, search_labels
 from sections import NOT_FOUND, get_product, get_sections
 
 DISCLAIMER = "Demo project, not medical advice."
+MISSING_NOTE = (
+    f'"{NOT_FOUND}" means this label has no text in that field. It does not tell you '
+    "anything about risk, and the topic may be covered in another section."
+)
 DAILYMED_URL = "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid="
 PRODUCT_TYPES = {"All": None, "Over-the-counter": OTC, "Prescription": PRESCRIPTION}
 PRODUCT_LABELS = {
@@ -46,9 +50,22 @@ def describe_option(record):
         product["manufacturer_name"],
         product["route"],
         format_date(product["effective_time"]),
-        product["set_id"][:8],
     ]
+    if product["set_id"] != NOT_FOUND:
+        parts.append(product["set_id"][:8])
     return " | ".join(part for part in parts if part != NOT_FOUND)
+
+
+def short_name(record):
+    """Name shown above each section. Some labels have no brand name."""
+    product = get_product(record)
+    if product["brand_name"] != NOT_FOUND:
+        return product["brand_name"]
+    return product["generic_name"]
+
+
+def is_same_label(first, second):
+    return bool(first and second) and first.get("set_id") == second.get("set_id")
 
 
 def choose_label(number):
@@ -69,7 +86,11 @@ def choose_label(number):
         return None
 
     if not result.records:
-        st.info("No match found.")
+        hint = "No match found. Check the spelling or try the generic name."
+        if type_choice != "All":
+            hint += " You can also set Product type to All."
+        st.info(hint)
+        st.caption("Some labels in openFDA have no name data, so search can miss them.")
         return None
 
     if result.total > len(result.records):
@@ -106,7 +127,7 @@ def show_product(record):
 
 
 def show_section(record, section):
-    st.text(get_product(record)["brand_name"])
+    st.text(short_name(record))
     if not section.fields:
         st.info(NOT_FOUND)
     for field in section.fields:
@@ -127,6 +148,10 @@ for number, column in enumerate(st.columns(2, gap="large"), start=1):
         records.append(choose_label(number))
 
 if any(records):
+    if is_same_label(*records):
+        st.info("Both sides show the same label.")
+    st.caption(MISSING_NOTE)
+
     st.header("Product", divider="gray")
     for record, column in zip(records, st.columns(2, gap="large")):
         with column:

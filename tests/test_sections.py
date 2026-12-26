@@ -9,7 +9,7 @@ import pytest
 from sections import NOT_FOUND, get_product, get_sections
 
 FIXTURES = Path(__file__).parent / "fixtures"
-LABELS = ["ibuprofen", "acetaminophen", "warfarin"]
+LABELS = ["ibuprofen", "acetaminophen", "warfarin", "ibuprofen_rx"]
 
 
 def load(name):
@@ -74,7 +74,25 @@ def test_prescription_label_fields():
     ]
     assert names(found["Interactions"]) == ["drug_interactions"]
     assert names(found["Side effects"]) == ["adverse_reactions"]
-    assert names(found["Pregnancy"]) == ["pregnancy"]
+    assert names(found["Pregnancy"]) == ["pregnancy", "use_in_specific_populations"]
+
+
+def test_older_prescription_label_fields():
+    found = by_heading(load("ibuprofen_rx"))
+    assert names(found["Warnings"]) == [
+        "boxed_warning",
+        "warnings",
+        "contraindications",
+        "precautions",
+        "general_precautions",
+    ]
+    assert names(found["Pregnancy"]) == ["pregnancy", "nursing_mothers"]
+
+
+def test_lactation_is_shown_if_a_label_has_it():
+    # Made-up record: no real label had this field when it was added.
+    found = by_heading({"lactation": ["Example text"]})
+    assert found["Pregnancy"] == [("lactation", ["Example text"])]
 
 
 def test_every_item_of_a_field_is_kept():

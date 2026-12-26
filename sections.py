@@ -17,6 +17,8 @@ SECTIONS = [
             "stop_use",
             "ask_doctor",
             "when_using",
+            "precautions",
+            "general_precautions",
         ],
     ),
     ("Interactions", ["drug_interactions", "ask_doctor_or_pharmacist"]),
@@ -24,7 +26,16 @@ SECTIONS = [
     ("Uses", ["purpose", "indications_and_usage"]),
     ("Dosage", ["dosage_and_administration"]),
     ("Side effects", ["adverse_reactions"]),
-    ("Pregnancy", ["pregnancy_or_breast_feeding", "pregnancy"]),
+    (
+        "Pregnancy",
+        [
+            "pregnancy_or_breast_feeding",
+            "pregnancy",
+            "nursing_mothers",
+            "lactation",
+            "use_in_specific_populations",
+        ],
+    ),
 ]
 
 # These sit under "openfda" in a record; set_id and effective_time do not.
